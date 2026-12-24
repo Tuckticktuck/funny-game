@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#102b2b">
+  <meta name="description" content="A peaceful little 3D fishing escape. Cast a line, watch the water, and see what is waiting beneath the surface.">
+  <title>Stillwater — A Little Fishing Escape</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game">
+    <div id="scene-wrap">
+      <canvas id="scene" aria-label="3D lake fishing scene"></canvas>
+      <div class="scene-wash"></div>
+    </div>
+
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Stillwater home">
+        <span class="brand-icon">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 5.5 19.5 18a5.8 5.8 0 0 1-8.2 8.2L9 24" /><path d="M19.5 18 24 13.5M7 5.5l5.2 1.2M7 5.5l1.2 5.2M21.5 22.5c2.7-1.2 4.7-.2 5.5 1.8-2.2.9-4.1.4-5.5-1.8Z"/></svg>
+        </span>
+        <span><strong>stillwater</strong><small>TAKE A BREATH. CAST A LINE.</small></span>
+      </a>
+      <div class="top-center"><span class="live-dot"></span><span>CEDAR LAKE</span><i></i><span id="weather">MILD · 72°F</span></div>
+      <div class="top-stats">
+        <div class="stat-pill"><span class="stat-icon">✦</span><span><b id="coin-count">0</b><small>COINS</small></span></div>
+        <div class="stat-pill"><span class="stat-icon">◉</span><span><b id="catch-count">0</b><small>CATCHES</small></span></div>
+        <button class="journal-button" id="journal-open" aria-label="Open catch journal"><span>▤</span><span>JOURNAL</span></button>
+      </div>
+    </header>
+
+    <section class="lake-card glass">
+      <div class="eyebrow">YOUR LITTLE GETAWAY</div>
+      <h1>Find your<br><em>stillwater.</em></h1>
+      <p>A quiet lake, a patient line, and no rush to be anywhere else.</p>
+      <div class="lake-divider"></div>
+      <div class="lake-detail"><span class="detail-icon">⌁</span><span><b>Conditions</b><small>Light breeze · Clear water</small></span></div>
+      <div class="lake-detail"><span class="detail-icon">◷</span><span><b>Best time</b><small>Early morning & golden hour</small></span></div>
+    </section>
+
+    <div class="location-label"><span class="location-line"></span><span>THE OLD WOODEN PIER</span><span class="location-line"></span></div>
+
+    <section class="activity-card glass" aria-live="polite">
+      <div class="activity-top"><span class="eyebrow" id="phase-label">A MOMENT OF CALM</span><span class="phase-dot" id="phase-dot"></span></div>
+      <h2 id="status-title">Ready when you are.</h2>
+      <p id="status-copy">Cast your line into the lake and see who comes by.</p>
+      <div class="reel-panel" id="reel-panel">
+        <div class="meter-row"><span>FISH PROGRESS</span><b id="progress-number">0%</b></div>
+        <div class="meter-track"><div class="meter-fill progress-fill" id="progress-fill"></div></div>
+        <div class="meter-row tension-row"><span>LINE TENSION</span><b id="tension-number">LOW</b></div>
+        <div class="meter-track tension-track"><div class="meter-fill tension-fill" id="tension-fill"></div><span class="safe-zone"></span></div>
+      </div>
+      <button class="main-action" id="main-action">
+        <span class="action-symbol" id="action-symbol">↗</span>
+        <span id="action-label">CAST YOUR LINE</span>
+        <span class="action-arrow">→</span>
+      </button>
+      <div class="control-hint" id="control-hint">TAP TO CAST <span>·</span> TAKE YOUR TIME</div>
+    </section>
+
+    <div class="bite-alert" id="bite-alert" aria-live="assertive">
+      <span class="bite-ripple">!</span><span><b>YOU'VE GOT A BITE!</b><small>Quick — set the hook.</small></span>
+    </div>
+
+    <div class="bottom-left">
+      <div class="rod-badge"><span class="rod-icon">〰</span><span><b>RIVERBEND 04</b><small>FIBERGLASS ROD · BASIC REEL</small></span><span class="equipped">EQUIPPED</span></div>
+    </div>
+    <div class="bottom-right"><span class="mouse-icon">↔</span> DRAG TO LOOK AROUND <span class="hint-separator">·</span> <kbd>SPACE</kbd> ACTION</div>
+
+    <div class="modal-backdrop" id="catch-modal">
+      <div class="catch-card">
+        <button class="close-modal" id="catch-close" aria-label="Close">×</button>
+        <div class="catch-sparkle">✦ &nbsp; A NEW CATCH &nbsp; ✦</div>
+        <div class="catch-emoji" id="catch-emoji">🐟</div>
+        <div class="eyebrow">FRESH FROM CEDAR LAKE</div>
+        <h2 id="catch-name">Largemouth Bass</h2>
+        <p class="catch-description" id="catch-description">A lively little lake regular.</p>
+        <div class="catch-stats">
+          <div><small>LENGTH</small><b id="catch-length">14.2 in</b></div>
+          <div><small>WEIGHT</small><b id="catch-weight">1.8 lb</b></div>
+          <div><small>VALUE</small><b id="catch-value">+12 ✦</b></div>
+        </div>
+        <button class="main-action catch-action" id="keep-catch"><span class="action-symbol">✓</span><span>KEEP & CAST AGAIN</span><span class="action-arrow">→</span></button>
+        <div class="catch-footnote">Your catch has been added to your journal.</div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="journal-modal">
+      <div class="journal-card">
+        <button class="close-modal" id="journal-close" aria-label="Close">×</button>
+        <div class="eyebrow">YOUR TIME ON THE WATER</div>
+        <h2>Catch journal<span>.</span></h2>
+        <p class="journal-intro">Every little story starts with a cast.</p>
+        <div class="journal-summary">
+          <div><b id="journal-total">0</b><small>TOTAL CATCHES</small></div>
+          <div><b id="journal-coins">0</b><small>COINS EARNED</small></div>
+          <div><b id="journal-record">—</b><small>PERSONAL BEST</small></div>
+        </div>
+        <div class="journal-list" id="journal-list"></div>
+        <button class="journal-done" id="journal-done">BACK TO THE LAKE</button>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+    <div class="watermark">STILLWATER <span>•</span> A SMALL ESCAPE</div>
+  </div>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
