@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07150f">
+<title>Blackjack — The Green Room</title>
+<style>
+:root{color-scheme:dark;--bg:#050b08;--panel:#0b1711;--panel2:#102219;--green:#25c477;--mint:#9bf2c5;--muted:#91a99b;--line:#20392b;--gold:#e5c879}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#153a27 0%,#08170f 42%,#040906 100%);color:#f1f8f3;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button{font:inherit}.shell{width:min(1100px,100%);margin:auto;padding:24px 18px 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#2ce08a,#087744);display:grid;place-items:center;color:#032212;font-size:22px;font-weight:900;box-shadow:0 8px 24px #12a75a33}.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mint)}h1{font-size:20px;margin:2px 0 0;letter-spacing:.02em}.status{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:8px 11px;border-radius:99px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:18px}.table{position:relative;min-height:580px;border:1px solid #2b5b40;border-radius:28px;padding:28px 22px;background:radial-gradient(ellipse at center,#17603b 0%,#0d4229 48%,#082b1b 100%);box-shadow:inset 0 0 0 8px #06190f,inset 0 0 60px #020b07,0 22px 70px #0008;overflow:hidden}.table:before{content:"";position:absolute;inset:18px;border:1px solid #ffffff18;border-radius:22px;pointer-events:none}.table-head{position:relative;text-align:center;margin:0 0 24px}.table-head .eyebrow{color:#b7e8cb}.table-head h2{font-family:Georgia,serif;font-weight:500;font-size:clamp(24px,4vw,34px);margin:5px 0}.table-head p{margin:0;color:#c3ddcd;font-size:12px}.hand{position:relative;text-align:center;min-height:155px;padding:10px 0}.hand-label{display:flex;justify-content:center;align-items:center;gap:10px;color:#d3e9db;font-size:12px;text-transform:uppercase;letter-spacing:.16em}.total{font-size:12px;color:#b7e8cb;border:1px solid #ffffff2c;padding:4px 9px;border-radius:99px;letter-spacing:0}.cards{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:9px;margin:15px auto 0;min-height:104px}.card{width:68px;height:98px;background:linear-gradient(145deg,#fff,#e9eee9);border-radius:9px;color:#16231a;box-shadow:0 8px 18px #00190d66;display:flex;flex-direction:column;justify-content:space-between;padding:7px;font-family:Georgia,serif;animation:deal .24s ease-out}.card.red{color:#c33c43}.card .corner{font-size:17px;line-height:1}.card .suit{font-size:28px;text-align:center;align-self:center}.card .bottom{transform:rotate(180deg);align-self:flex-end}.back{background:repeating-linear-gradient(45deg,#174b34,#174b34 5px,#236c49 5px,#236c49 10px);border:4px solid #e9eee9;display:grid;place-items:center;color:#c9f5dc;font-size:25px}.divider{height:1px;background:#ffffff20;margin:7px auto;width:min(70%,480px)}.message{min-height:28px;text-align:center;color:#e7f8ed;font-size:14px;margin:4px 0 12px}.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;position:relative}.btn{border:1px solid #ffffff30;background:#0a2116;color:#eaf8ef;border-radius:12px;padding:12px 19px;font-weight:700;cursor:pointer;transition:.18s}.btn:hover:not(:disabled){transform:translateY(-2px);border-color:#7de6ad;background:#103a25}.btn.primary{background:linear-gradient(135deg,#35db8c,#0e9a59);color:#032514;border:0;box-shadow:0 7px 22px #0dbb6840}.btn:disabled{opacity:.38;cursor:not-allowed}.hint{text-align:center;color:#b8d9c5;font-size:11px;margin-top:17px}.side{display:flex;flex-direction:column;gap:14px}.panel{background:linear-gradient(160deg,#102219,#09140e);border:1px solid var(--line);border-radius:18px;padding:17px}.panel h3{margin:0 0 14px;font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--mint)}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#07110b;border:1px solid #1a3022;border-radius:12px;padding:12px}.stat strong{display:block;font-size:24px;color:#f2fff6}.stat span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}.rules{padding-left:17px;margin:0;color:#b6cabe;font-size:12px;line-height:1.8}.rules li+li{margin-top:4px}.reset{width:100%;margin-top:12px;background:transparent;color:var(--muted);border:1px solid var(--line);padding:9px;border-radius:10px;cursor:pointer}.foot{text-align:center;color:#668575;font-size:11px;margin-top:22px}
+@keyframes deal{from{opacity:0;transform:translateY(-12px) rotate(-3deg)}to{opacity:1;transform:translateY(0) rotate(0)}}@media(max-width:760px){.layout{grid-template-columns:1fr}.table{min-height:550px;padding:24px 12px}.side{display:grid;grid-template-columns:1fr 1fr}.side .panel:last-child{grid-column:1/-1}}@media(max-width:440px){.shell{padding:16px 10px 28px}.table{border-radius:20px;min-height:540px}.card{width:56px;height:82px;padding:5px}.card .suit{font-size:23px}.card .corner{font-size:14px}.side{grid-template-columns:1fr}.side .panel:last-child{grid-column:auto}.status{font-size:10px}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="top"><div class="brand"><div class="mark">♠</div><div><div class="eyebrow">The Green Room</div><h1>BLACKJACK</h1></div></div><div class="status">SINGLE PLAYER · PRACTICE MODE</div></header>
+<div class="layout">
+<section class="table" aria-label="Blackjack game table">
+<div class="table-head"><div class="eyebrow">Classic card table</div><h2>Twenty-One</h2><p>Get closer to 21 than the dealer without going over.</p></div>
+<div class="hand"><div class="hand-label">Dealer <span class="total" id="dealer-total">—</span></div><div class="cards" id="dealer-cards"></div></div>
+<div class="divider"></div>
+<div class="hand"><div class="hand-label">Your hand <span class="total" id="player-total">—</span></div><div class="cards" id="player-cards"></div></div>
+<div class="message" id="message" aria-live="polite">Press Deal to start a round.</div>
+<div class="controls"><button class="btn primary" id="deal">Deal cards</button><button class="btn" id="hit" disabled>Hit</button><button class="btn" id="stand" disabled>Stand</button><button class="btn" id="next" hidden>Next round</button></div>
+<div class="hint">Aces count as 1 or 11 · Dealer stands on 17 · No wagers or chips</div>
+</section>
+<aside class="side">
+<section class="panel"><h3>Session record</h3><div class="stats"><div class="stat"><strong id="wins">0</strong><span>Wins</span></div><div class="stat"><strong id="losses">0</strong><span>Losses</span></div><div class="stat"><strong id="pushes">0</strong><span>Draws</span></div><div class="stat"><strong id="rounds">0</strong><span>Rounds</span></div></div><button class="reset" id="reset">Reset record</button></section>
+<section class="panel"><h3>Quick rules</h3><ul class="rules"><li>Number cards count as shown.</li><li>J, Q and K count as 10.</li><li>An ace counts as 11 unless that would bust, then it counts as 1.</li><li>Beat the dealer's total to win.</li><li>Dealer draws until reaching 17.</li></ul></section>
+</aside>
+</div><div class="foot">A classic card game for fun · Progress stays on this device</div>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const suits=['♠','♥','♦','♣'],ranks=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+let deck=[],player=[],dealer=[],active=false,finished=true;
+let record={wins:0,losses:0,pushes:0,rounds:0};
+try{const saved=JSON.parse(localStorage.getItem('green-room-blackjack-record'));if(saved&&['wins','losses','pushes','rounds'].every(k=>Number.isInteger(saved[k])&&saved[k]>=0))record=saved}catch{}
+function save(){localStorage.setItem('green-room-blackjack-record',JSON.stringify(record));renderRecord()}
+function renderRecord(){for(const k of Object.keys(record))$(k).textContent=record[k]}
+function makeDeck(){deck=[];for(const suit of suits)for(const rank of ranks)deck.push({suit,rank});for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}}
+function value(hand){let total=0,aces=0;for(const c of hand){if(c.rank==='A'){total+=11;aces++}else total+=['K','Q','J'].includes(c.rank)?10:Number(c.rank)}while(total>21&&aces){total-=10;aces--}return total}
+function cardEl(c,hidden=false){const el=document.createElement('div');if(hidden){el.className='card back';el.textContent='✦';return el}el.className='card'+(['♥','♦'].includes(c.suit)?' red':'');const top=document.createElement('div');top.className='corner';top.textContent=c.rank+c.suit;const mid=document.createElement('div');mid.className='suit';mid.textContent=c.suit;const bottom=document.createElement('div');bottom.className='corner bottom';bottom.textContent=c.rank+c.suit;el.append(top,mid,bottom);return el}
+function draw(hand){hand.push(deck.pop())}
+function render(reveal=false){const pc=$('player-cards'),dc=$('dealer-cards');pc.replaceChildren();dc.replaceChildren();player.forEach(c=>pc.append(cardEl(c)));dealer.forEach((c,i)=>dc.append(cardEl(c,!reveal&&i===1)));$('player-total').textContent=player.length?value(player):'—';$('dealer-total').textContent=dealer.length?(reveal?value(dealer):dealer[0].rank==='A'?'A / ?':(['K','Q','J'].includes(dealer[0].rank)?'10 / ?':dealer[0].rank+' / ?')):'—'}
+function controls(state){$('deal').disabled=state!=='ready';$('hit').disabled=state!=='playing';$('stand').disabled=state!=='playing';$('next').hidden=state!=='done'}
+function start(){makeDeck();player=[];dealer=[];draw(player);draw(dealer);draw(player);draw(dealer);active=true;finished=false;render();controls('playing');$('message').textContent='Your move — hit or stand.';if(value(player)===21)end()}
+function end(){if(finished)return;finished=true;active=false;while(value(dealer)<17)draw(dealer);const p=value(player),d=value(dealer);let msg;if(p>21){record.losses++;msg='Bust — dealer wins this round.'}else if(d>21||p>d){record.wins++;msg=d>21?'Dealer busts — you win!':'You win the round!'}else if(p<d){record.losses++;msg='Dealer wins this round.'}else{record.pushes++;msg='Draw — the hands are tied.'}record.rounds++;render(true);save();controls('done');$('message').textContent=msg}
+$('deal').addEventListener('click',start);$('hit').addEventListener('click',()=>{if(!active)return;draw(player);render();if(value(player)>=21){if(value(player)>21){finished=false;end()}else end()}});$('stand').addEventListener('click',end);$('next').addEventListener('click',start);$('reset').addEventListener('click',()=>{record={wins:0,losses:0,pushes:0,rounds:0};save();$('message').textContent='Record reset. Deal when you are ready.';player=[];dealer=[];render(true);controls('ready')});renderRecord();render(true);controls('ready')
+})();
+</script>
+</body>
+</html>
