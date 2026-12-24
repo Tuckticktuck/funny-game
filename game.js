@@ -21,12 +21,12 @@ const state = {
 };
 
 const species = [
-  { name: "Bluegill", emoji: "🐟", min: 5, max: 10, weight: 0.34, base: 5, factor: 0.65, note: "A bright little lake regular. Always a welcome sight." },
-  { name: "Largemouth Bass", emoji: "🐠", min: 10, max: 24, weight: 0.30, base: 9, factor: 1.15, note: "A spirited catch with plenty of fight in it." },
-  { name: "Rainbow Trout", emoji: "🐟", min: 9, max: 21, weight: 0.18, base: 13, factor: 1.25, note: "A beautiful flash of color from the cool water." },
-  { name: "Channel Catfish", emoji: "🐡", min: 12, max: 30, weight: 0.12, base: 17, factor: 1.4, note: "A whiskered bottom-dweller. Strong and steady." },
-  { name: "Golden Koi", emoji: "🧡", min: 8, max: 18, weight: 0.05, base: 34, factor: 2.1, note: "A rare golden visitor. A little lake-day magic." },
-  { name: "Legendary Muskie", emoji: "🐉", min: 28, max: 44, weight: 0.01, base: 65, factor: 2.8, note: "An almost mythical Cedar Lake resident. What a story." }
+  { name: "Bluegill", color: "#9ebf9b", min: 5, max: 10, weight: 0.34, base: 5, factor: 0.65, note: "A bright little lake regular. Always a welcome sight." },
+  { name: "Largemouth Bass", color: "#9ab77d", min: 10, max: 24, weight: 0.30, base: 9, factor: 1.15, note: "A spirited catch with plenty of fight in it." },
+  { name: "Rainbow Trout", color: "#d08a70", min: 9, max: 21, weight: 0.18, base: 13, factor: 1.25, note: "A beautiful flash of color from the cool water." },
+  { name: "Channel Catfish", color: "#a7a8a0", min: 12, max: 30, weight: 0.12, base: 17, factor: 1.4, note: "A whiskered bottom-dweller. Strong and steady." },
+  { name: "Golden Koi", color: "#d9aa59", min: 8, max: 18, weight: 0.05, base: 34, factor: 2.1, note: "A rare golden visitor. A little lake-day magic." },
+  { name: "Legendary Muskie", color: "#8ca9a4", min: 28, max: 44, weight: 0.01, base: 65, factor: 2.8, note: "An almost mythical Cedar Lake resident. What a story." }
 ];
 
 function loadProgress() {
@@ -101,7 +101,7 @@ function buildWorld() {
   scene.fog = new THREE.Fog(0x9dbdc0, 42, 155);
 
   camera = new THREE.PerspectiveCamera(49, window.innerWidth / window.innerHeight, 0.1, 320);
-  camera.position.set(0, 3.05, 14.2);
+  camera.position.set(0, 3.45, 14.2);
   camera.rotation.order = "YXZ";
   camera.rotation.set(state.look.pitch, state.look.yaw, 0);
 
@@ -350,7 +350,7 @@ function resize() {
   const width = window.innerWidth;
   const height = window.innerHeight;
   camera.aspect = width / height;
-  camera.fov = width < 600 ? 55 : 49;
+  camera.fov = width < 600 ? 52 : 49;
   camera.updateProjectionMatrix();
   renderer.setSize(width, height, false);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.7));
@@ -442,7 +442,7 @@ function startCast() {
   castStart.copy(tipWorld);
   const targetX = (Math.random() - 0.5) * 10;
   const targetZ = -13 - Math.random() * 12;
-  castTarget.set(targetX, 0.22, targetZ);
+  castTarget.set(targetX, waterWave(targetX, targetZ, state.time) + 0.20, targetZ);
   bobber.position.copy(castStart);
   bobber.visible = true;
   fishingLine.visible = true;
@@ -481,6 +481,17 @@ function updateReelMeters() {
   $("tension-number").style.color = state.tension > 0.78 ? "#efb477" : "#e8f1e4";
 }
 
+function fishIllustration(color = "#a9c78e") {
+  return `<svg viewBox="0 0 160 100" role="img" aria-label="Fish illustration">
+    <path d="M24 50C43 20 103 18 128 50 103 82 43 80 24 50Z" fill="${color}"/>
+    <path d="M27 50 5 25 7 75Z" fill="#d3dfb9"/>
+    <path d="M68 25 83 8 99 27Z" fill="#d3dfb9"/>
+    <path d="M67 75 84 91 98 73Z" fill="#d3dfb9"/>
+    <path d="M35 47Q49 39 62 47" fill="none" stroke="rgba(20,48,40,.35)" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="108" cy="43" r="4" fill="#173b36"/>
+  </svg>`;
+}
+
 function chooseFish() {
   let roll = Math.random();
   for (const fish of species) {
@@ -498,7 +509,7 @@ function landFish() {
   const value = Math.round(fish.base + length * fish.factor);
   const caughtAt = new Date();
   state.currentCatch = {
-    name: fish.name, emoji: fish.emoji, note: fish.note,
+    name: fish.name, color: fish.color, note: fish.note,
     length: length.toFixed(1), weight: weight.toFixed(1), value,
     date: caughtAt.toLocaleDateString(undefined, { month: "short", day: "numeric" }),
     timestamp: caughtAt.getTime()
@@ -513,7 +524,7 @@ function landFish() {
   bobber.visible = false;
   fishingLine.visible = false;
   ripples.forEach((ring) => { ring.visible = false; });
-  $("catch-emoji").textContent = fish.emoji;
+  $("catch-illustration").innerHTML = fishIllustration(fish.color);
   $("catch-name").textContent = fish.name;
   $("catch-description").textContent = fish.note;
   $("catch-length").textContent = length.toFixed(1) + " in";
@@ -560,9 +571,9 @@ function openJournal() {
     state.log.forEach((entry) => {
       const row = document.createElement("div");
       row.className = "journal-entry";
-      const emoji = document.createElement("span");
-      emoji.className = "journal-fish";
-      emoji.textContent = entry.emoji || "🐟";
+      const fishIcon = document.createElement("span");
+      fishIcon.className = "journal-fish";
+      fishIcon.innerHTML = fishIllustration(entry.color || "#a9c78e");
       const info = document.createElement("span");
       const name = document.createElement("strong");
       name.textContent = entry.name || "Lake fish";
@@ -572,7 +583,7 @@ function openJournal() {
       const value = document.createElement("span");
       value.className = "journal-value";
       value.textContent = "+" + (Number(entry.value) || 0) + " ✦";
-      row.append(emoji, info, value);
+      row.append(fishIcon, info, value);
       list.appendChild(row);
     });
   }
@@ -719,7 +730,8 @@ canvas.addEventListener("pointermove", (event) => {
   state.look.x = event.clientX;
   state.look.y = event.clientY;
   state.look.yaw -= dx * 0.0032;
-  state.look.pitch = THREE.MathUtils.clamp(state.look.pitch - dy * 0.0023, -0.42, 0.22);
+  state.look.pitch = THREE.MathUtils.clamp(state.look.pitch - dy * 0.0023, -0.30, 0.16);
+  state.look.yaw = THREE.MathUtils.clamp(state.look.yaw, -0.62, 0.62);
   camera.rotation.set(state.look.pitch, state.look.yaw, 0);
 });
 canvas.addEventListener("pointerup", () => { state.look.dragging = false; });
